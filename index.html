@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ragav Love Quiz 💙</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#1e3c72,#2a5298,#4facfe);
+    text-align:center;
+    color:white;
+    overflow-x:hidden;
+}
+
+.container{
+    width:450px;
+    margin:60px auto;
+    background:rgba(0,0,0,0.6);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.7);
+    animation: fadeIn 1s ease-in;
+}
+
+button{
+    display:block;
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#nextBtn{
+    background:linear-gradient(to right,#43cea2,#185a9d);
+}
+
+#closeBtn{
+    background:red;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.reviewBox{
+    text-align:left;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2 id="startScreen">💙 Shall We Start Ragav? 💙</h2>
+<button onclick="startQuiz()">Start</button>
+
+<div id="quizBox" style="display:none;">
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <button id="nextBtn" onclick="nextQuestion()" style="display:none;">Next</button>
+</div>
+
+<h2 id="result"></h2>
+<div id="review" class="reviewBox"></div>
+<button id="closeBtn" onclick="closeQuiz()" style="display:none;">Close</button>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{question:"When is our Love Anniversary Date?",
+options:["Sep 7","Feb 14","Jan 1","Dec 25"],
+answer:"Sep 7"},
+
+{question:"Which colour I like most?",
+options:["Red","Blue","Pink","Black"],
+answer:"Blue"},
+
+{question:"Which country I wish to visit?",
+options:["Dubai","Singapore","USA","Maldives"],
+answer:"Singapore"},
+
+{question:"How many years we loved?",
+options:["5 years","6 years","7 years","8 years"],
+answer:"8 years"},
+
+{question:"What I don’t like about you?",
+options:["Your smile","Your dressing","Your anger","Your hair"],
+answer:"Your anger"},
+
+{question:"What I admire in you?",
+options:["Your height","Your laugh","Your phone","Your bike"],
+answer:"Your laugh"},
+
+{question:"Which shirt I want you to wear?",
+options:["T-shirt","Sweat shirt","Formal shirt","Jersey"],
+answer:"Sweat shirt"},
+
+{question:"When will our marriage happen?",
+options:["2028","2029","2030","2032"],
+answer:"2030"},
+
+{question:"In your family whom I like most?",
+options:["Mother-in-law","Father-in-law","Sister-in-law","Brother-in-law"],
+answer:"Mother-in-law"},
+
+{question:"Among my cousins whom you like?",
+options:["Sujitha","Jinesh","Indhu","All"],
+answer:"Jinesh"},
+
+{question:"What is our future plan?",
+options:["Building Home","Saving Money","Travel","Marriage"],
+answer:"Marriage"},
+
+{question:"What you don’t like about me?",
+options:["My anger","My overthinking","Not eating food","Fighting often"],
+answer:"My anger"},
+
+{question:"Our favourite place together?",
+options:["Beach","Temple","Mall","Park"],
+answer:"Beach"},
+
+{question:"Our favourite food together?",
+options:["Pizza","Biryani","Ice Cream","Dosa"],
+answer:"Biryani"},
+
+{question:"What makes our love strong?",
+options:["Trust","Money","Friends","Social media"],
+answer:"Trust"}
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = null;
+let userAnswers = [];
+
+function startQuiz(){
+    document.getElementById("startScreen").style.display="none";
+    document.querySelector("button").style.display="none";
+    document.getElementById("quizBox").style.display="block";
+    loadQuestion();
+}
+
+function loadQuestion(){
+    document.getElementById("nextBtn").style.display="none";
+    selectedAnswer = null;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+
+    questionEl.textContent = (currentQuestion+1)+". "+quizData[currentQuestion].question;
+    optionsEl.innerHTML="";
+
+    quizData[currentQuestion].options.forEach(option=>{
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = function(){
+            selectedAnswer = option;
+            document.getElementById("nextBtn").style.display="block";
+        };
+        optionsEl.appendChild(btn);
+    });
+}
+
+function nextQuestion(){
+    userAnswers.push(selectedAnswer);
+
+    if(selectedAnswer === quizData[currentQuestion].answer){
+        score += 100/quizData.length;
+    }
+
+    currentQuestion++;
+
+    if(currentQuestion < quizData.length){
+        loadQuestion();
+    }else{
+        showResult();
+    }
+}
+
+function showResult(){
+    document.getElementById("quizBox").style.display="none";
+    document.getElementById("result").innerHTML =
+    "💙 Our Love Percentage is 💙 <br><br>" + Math.round(score) + "%";
+
+    let reviewHTML = "<h3>Review:</h3>";
+
+    quizData.forEach((q,index)=>{
+        reviewHTML += "<p>"+(index+1)+". "+q.question+"<br>";
+        reviewHTML += "Your Answer: "+userAnswers[index]+"<br>";
+        reviewHTML += "Correct Answer: "+q.answer+"<br>";
+        reviewHTML += (userAnswers[index]===q.answer?"✅ Correct":"❌ Wrong")+"</p>";
+    });
+
+    document.getElementById("review").innerHTML = reviewHTML;
+    document.getElementById("closeBtn").style.display="block";
+}
+
+function closeQuiz(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
